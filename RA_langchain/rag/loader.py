@@ -13,7 +13,10 @@ def load_documents(folder=None):
     if not directory.is_dir():
         raise NotADirectoryError(f"Knowledge path is not a directory: {directory}")
 
-    pdfs = sorted(path for path in directory.glob("*.pdf") if path.is_file())
+    pdfs = sorted(
+        path for path in directory.iterdir()
+        if path.is_file() and path.suffix.lower() == ".pdf"
+    )
     if not pdfs:
         raise ValueError(f"No PDF files found in knowledge directory: {directory}")
 

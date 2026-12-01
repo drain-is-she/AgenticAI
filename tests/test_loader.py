@@ -45,12 +45,13 @@ class DocumentLoaderTests(unittest.TestCase):
     def test_explicit_directory_sorted_files_and_metadata(self):
         with TemporaryDirectory() as folder:
             directory = Path(folder)
-            for name in ["z.pdf", "a.pdf", "notes.txt"]:
+            for name in ["z.pdf", "a.pdf", "notes.txt", "b.PDF"]:
                 (directory / name).touch()
             (directory / "not-a-file.pdf").mkdir()
             documents = self.loader.load_documents(directory)
         self.assertEqual([d.metadata for d in documents], [
-            {"page": 0, "source": "a.pdf"}, {"page": 0, "source": "z.pdf"}])
+            {"page": 0, "source": "a.pdf"}, {"page": 0, "source": "b.PDF"},
+            {"page": 0, "source": "z.pdf"}])
 
     def test_missing_directory(self):
         with TemporaryDirectory() as folder:
