@@ -7,6 +7,10 @@ def create_research_tool(retriever):
     def research_search(query: str) -> str:
         """Search the research PDFs for information relevant to the query."""
 
+        query = query.strip()
+        if not query:
+            return "Please provide a non-empty search query."
+
         documents = retriever.invoke(query)
 
         results = []

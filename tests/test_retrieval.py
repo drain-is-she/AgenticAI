@@ -61,6 +61,20 @@ class RetrievalTests(unittest.TestCase):
         self.assertEqual(module.create_research_tool(retriever)("query"),
                          "Source: unknown, Page: unknown\nUnattributed passage")
 
+    def test_blank_query_does_not_call_retriever_and_nonblank_is_trimmed(self):
+        module = load_tools()
+        retriever = Mock()
+        search = module.create_research_tool(retriever)
+
+        for query in ("", "   \t\n"):
+            with self.subTest(query=repr(query)):
+                self.assertEqual(search(query), "Please provide a non-empty search query.")
+        retriever.invoke.assert_not_called()
+
+        retriever.invoke.return_value = []
+        self.assertEqual(search("  explain attention  "), "")
+        retriever.invoke.assert_called_once_with("explain attention")
+
     def test_empty_results(self):
         module = load_tools()
         retriever = Mock()
