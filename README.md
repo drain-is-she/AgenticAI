@@ -26,6 +26,8 @@ Missing directories, paths that are files, directories without PDFs, and PDFs yi
 
 ## Offline regression tests
 
+GitHub Actions runs the dependency-free suite and compiles the Python sources on pushes to `main`, pull requests, and manual dispatch. The job uses read-only repository permissions and does not persist checkout credentials. The optional integration suite below is not run in CI.
+
 From the repository root, run:
 
 ```sh
